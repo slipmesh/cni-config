@@ -71,7 +71,8 @@ async fn main() -> Result<()> {
             }
         },
     )
-    .await
+    .await?;
+    Ok(())
 }
 
 /// Watches this node's own `Node` object and rewrites the conflist whenever it differs from what

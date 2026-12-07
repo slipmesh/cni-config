@@ -9,7 +9,7 @@
 # /etc/ssl/certs/ca-certificates.crt makes every request fail with "No CA certificates were loaded
 # from the system" - pull just that one file from Alpine's `ca-certificates` package, not the rest
 # of the distro.
-FROM alpine:3.24 AS certs
+FROM alpine:3.25 AS certs
 RUN apk add --no-cache ca-certificates
 
 FROM scratch

@@ -5,6 +5,53 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.14] - 2026-12-07
+
+### Build system 🛠️
+
+- Update rust crate kube to 5.1.0 (main) (#53)
+- Update rust crate nix to 0.32.0 (main) (#54)
+- Update sliplib to v0.18.0 (main) (#55)
+- Raise the minor version for a breaking change before 1.0 (#58)
+- Update sliplib to v0.19.0 (main) (#61)
+- Move to sliplib v0.23.0 and write the conflist through sliplib-fs (#64)
+- Update sliplib to v0.28.1 (main) (#67)
+- Update rust crate anyhow to 1.0.105 (main) (#63)
+- Update sliplib to v0.29.0 (main) (#62)
+- Update sliplib to v0.31.0 (main) (#70)
+- Update sliplib to v0.32.0 (main) (#71)
+- Update sliplib to v0.36.0 (main) (#72)
+- Update non-major (main) (#73)
+- Update rust crate kube to 5.3.0 (main) (#76)
+
+### CI/CD ⚙️
+
+- Open the release PR as the organisation's ci app (#57)
+- Stop tagging the image latest (#59)
+- Move the shared workflows to v4.0.2 (#60)
+- Move the shared workflows to v4.0.3 (#77)
+
+### Changed 🔧
+
+- Start and watch through sliplib-kube (#68)
+
+### Documentation 📚
+
+- Shorten the README (#69)
+
+### Fixed 🐛
+
+- Convert run's error into main's (#75)
+
+### Miscellaneous 🧹
+
+- Put breaking changes in a changelog section of their own (#56)
+- Keep clippy's default thresholds (#74)
+
+### Tests ✅
+
+- Delete the tests another test or sliplib already holds (#65)
+
 ## [0.1.13] - 2026-11-11
 
 ### Added ✨

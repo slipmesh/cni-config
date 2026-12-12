@@ -24,11 +24,11 @@ sliplib-fs = { git = "https://github.com/slipmesh/sliplib", tag = "v0.36.1" }
 sliplib-kube = { git = "https://github.com/slipmesh/sliplib", tag = "v0.36.1" }
 sliplib-net = { git = "https://github.com/slipmesh/sliplib", tag = "v0.36.1" }
 sliplib-runtime = { git = "https://github.com/slipmesh/sliplib", tag = "v0.36.1" }
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros"] }
 tracing = "0.1.44"
 
 [dev-dependencies]
 sliplib-kube = { git = "https://github.com/slipmesh/sliplib", tag = "v0.36.1", features = ["testing"] }
 nix = { version = "0.32.0", default-features = false, features = ["fs", "signal"] }
 tempfile = "3.27.0"
-tokio = { version = "1.54.1", features = ["net", "io-util", "time"] }
+tokio = { version = "1.54.2", features = ["net", "io-util", "time"] }

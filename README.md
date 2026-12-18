@@ -39,12 +39,6 @@ Talos applies it only at bootstrap and never removes it. On an existing cluster,
 `kubectl apply -f <same URL>` does the same, or a GitOps tool can own the manifest. Each release's
 `daemonset.yaml` pins the image to that release's tag.
 
-## Memory report
-
-At start and every ten minutes, the binary logs a `memory` line at debug level: the live heap,
-`RssAnon` and `RssFile`, and the Node watch events and errors since start. To turn it on alone, set
-the container's `RUST_LOG` to `info,cni_config::memstats=debug`.
-
 ## Release
 
 Run the Release PR workflow (Actions, then Release PR). It opens `chore: release vX.Y.Z`, which

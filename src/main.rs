@@ -10,7 +10,6 @@
 //! that invariant holding forever (a manually edited/recreated Node could still change it).
 
 mod conflist;
-mod memstats;
 
 use std::path::Path;
 use std::time::Duration;
@@ -24,7 +23,6 @@ use sliplib_kube::ApiTimeouts;
 use sliplib_net::mtu::{MESH_MTU_ANNOTATION, MIN_IPV6_MTU};
 
 const CONFLIST_PATH: &str = "/etc/cni/net.d/10-bridge.conflist";
-const MEMORY_REPORT_PERIOD: Duration = Duration::from_secs(600);
 /// Well inside the kubelet's default grace period of 30 s.
 const SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(10);
 /// How long after start a Node without the annotation is waited on before the conflist goes out
@@ -39,9 +37,6 @@ const API_TIMEOUTS: ApiTimeouts = ApiTimeouts {
     read: Duration::from_secs(65),
 };
 
-#[global_allocator]
-static ALLOCATOR: memstats::CountingAllocator = memstats::CountingAllocator;
-
 #[tokio::main]
 async fn main() -> Result<()> {
     sliplib_runtime::init_tracing();
@@ -54,7 +49,6 @@ async fn main() -> Result<()> {
         SHUTDOWN_TIMEOUT,
         API_TIMEOUTS,
         |agent, shutdown| async move {
-            tokio::spawn(memstats::report_every(MEMORY_REPORT_PERIOD));
             let nodes: Api<Node> = Api::all(agent.client);
             tokio::select! {
                 result = keep_conflist_current(
@@ -108,12 +102,10 @@ async fn keep_conflist_current(
         let Some(event) = event else {
             return Ok(());
         };
-        memstats::WATCH_EVENTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let node = match event {
             Ok(watcher::Event::Apply(node) | watcher::Event::InitApply(node)) => node,
             Ok(_) => continue,
             Err(e) => {
-                memstats::WATCH_ERRORS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 tracing::warn!(error = %e, "watch stream error, retrying");
                 continue;
             }

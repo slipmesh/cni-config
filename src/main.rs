@@ -32,13 +32,10 @@ const MESH_MTU_GRACE: Duration = Duration::from_secs(10);
 /// A veth takes at most 65535 (`ETH_MAX_MTU`), and the bridge plugin fails every pod sandbox on
 /// anything above.
 const MESH_MTU_RANGE: std::ops::RangeInclusive<u32> = MIN_IPV6_MTU..=65535;
-const API_TIMEOUTS: ApiTimeouts = ApiTimeouts {
-    watch_secs: 60,
-    read: Duration::from_secs(65),
-};
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    let timeouts = ApiTimeouts::default();
     sliplib_runtime::init_tracing();
     tracing::info!("{} {}", env!("CARGO_BIN_NAME"), env!("CARGO_PKG_VERSION"));
     // As PID 1 in its container the process has no default handler for SIGTERM: one that arrived
@@ -47,14 +44,14 @@ async fn main() -> Result<()> {
     sliplib_kube::run(
         "cni-config",
         SHUTDOWN_TIMEOUT,
-        API_TIMEOUTS,
-        |agent, shutdown| async move {
+        timeouts,
+        move |agent, shutdown| async move {
             let nodes: Api<Node> = Api::all(agent.client);
             tokio::select! {
                 result = keep_conflist_current(
                     nodes,
                     &agent.node,
-                    &API_TIMEOUTS,
+                    &timeouts,
                     MESH_MTU_GRACE,
                     Path::new(CONFLIST_PATH),
                 ) => result,

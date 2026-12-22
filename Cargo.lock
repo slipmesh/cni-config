@@ -1725,8 +1725,8 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "sliplib-fs"
-version = "0.41.0"
-source = "git+https://github.com/slipmesh/sliplib?tag=v0.41.0#768da075db3219aa06e3aab2cdb3fa7f3b01b48b"
+version = "0.42.1"
+source = "git+https://github.com/slipmesh/sliplib?tag=v0.42.1#16db3a40c94f9e07c39d202f9969e299d08f3383"
 dependencies = [
  "atomic-write-file",
  "thiserror",
@@ -1734,8 +1734,8 @@ dependencies = [
 
 [[package]]
 name = "sliplib-kube"
-version = "0.41.0"
-source = "git+https://github.com/slipmesh/sliplib?tag=v0.41.0#768da075db3219aa06e3aab2cdb3fa7f3b01b48b"
+version = "0.42.1"
+source = "git+https://github.com/slipmesh/sliplib?tag=v0.42.1#16db3a40c94f9e07c39d202f9969e299d08f3383"
 dependencies = [
  "futures",
  "kube",
@@ -1748,16 +1748,16 @@ dependencies = [
 
 [[package]]
 name = "sliplib-net"
-version = "0.41.0"
-source = "git+https://github.com/slipmesh/sliplib?tag=v0.41.0#768da075db3219aa06e3aab2cdb3fa7f3b01b48b"
+version = "0.42.1"
+source = "git+https://github.com/slipmesh/sliplib?tag=v0.42.1#16db3a40c94f9e07c39d202f9969e299d08f3383"
 dependencies = [
  "ipnet",
 ]
 
 [[package]]
 name = "sliplib-runtime"
-version = "0.41.0"
-source = "git+https://github.com/slipmesh/sliplib?tag=v0.41.0#768da075db3219aa06e3aab2cdb3fa7f3b01b48b"
+version = "0.42.1"
+source = "git+https://github.com/slipmesh/sliplib?tag=v0.42.1#16db3a40c94f9e07c39d202f9969e299d08f3383"
 dependencies = [
  "thiserror",
  "tokio-graceful-shutdown",

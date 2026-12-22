@@ -150,9 +150,7 @@ fn sync_conflist(path: &Path, pod_cidrs: &[String], mtu: Option<u32>) -> Result<
         .with_context(|| format!("failed to render the CNI conflist for {pod_cidrs:?}"))?;
     // The CRI's loader skips the temporary file, so a kill mid-write leaves the previous file
     // whole.
-    if sliplib_fs::write_if_changed(path, &rendered)
-        .with_context(|| format!("failed to write the CNI conflist to {}", path.display()))?
-    {
+    if sliplib_fs::write_if_changed(path, &rendered).context("failed to write the CNI conflist")? {
         tracing::info!(?pod_cidrs, ?mtu, path = %path.display(), "CNI conflist written");
     }
     Ok(())

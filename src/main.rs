@@ -320,7 +320,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn an_annotation_arriving_within_the_grace_period_is_written_at_once() {
+    async fn an_annotation_arriving_within_the_grace_period_is_written_at_once_and_kept_after_it() {
         let soon = TEST_MTU_GRACE / 4;
         let watch = Watch::start(node(1, None), vec![(soon, node(2, Some("1432")))]).await;
         let bridge = watch
@@ -328,6 +328,13 @@ mod tests {
             .await
             .expect("conflist not written when the annotation arrived");
         assert_eq!(bridge["mtu"], 1432);
+        assert!(
+            watch
+                .bridge_within(TEST_MTU_GRACE, without_mtu)
+                .await
+                .is_none(),
+            "mtu dropped once the grace period ended"
+        );
     }
 
     #[tokio::test]

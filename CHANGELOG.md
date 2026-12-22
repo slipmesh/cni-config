@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.15] - 2026-12-22
+
+### Build system 🛠️
+
+- Update sliplib to v0.36.1 (main) (#79)
+- Update non-major (main) (#80)
+- Update sliplib to v0.39.0 (main) (#81)
+- Update sliplib to v0.41.0 (#84)
+- Update pin-project-lite to 0.2.19 and serde to 1.0.230 (#85)
+- Update rust crate tokio to 1.55.0 (main) (#86)
+- Update sliplib to v0.42.1 (main) (#83)
+
+### CI/CD ⚙️
+
+- Call the shared workflows from SvarogLab/.github v4.1.0 (#87)
+
+### Changed 🔧
+
+- Drop the memory report (#82)
+
 ## [0.1.14] - 2026-12-07
 
 ### Build system 🛠️

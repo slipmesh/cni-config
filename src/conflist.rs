@@ -92,6 +92,9 @@ mod tests {
         assert_eq!(parsed["plugins"][0]["bridge"], BRIDGE_IFACE);
         assert_eq!(parsed["plugins"][0]["ipMasq"], false);
         assert_eq!(parsed["plugins"][0]["isDefaultGateway"], true);
+        assert_eq!(parsed["plugins"][0]["hairpinMode"], true);
+        assert_eq!(parsed["plugins"][0]["ipam"]["type"], "host-local");
+        assert!(parsed["plugins"][0]["ipam"].get("routes").is_none());
         assert_eq!(parsed["plugins"][1]["type"], "loopback");
         let ranges = parsed["plugins"][0]["ipam"]["ranges"].as_array().unwrap();
         assert_eq!(ranges.len(), 1);

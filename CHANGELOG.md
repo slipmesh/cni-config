@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.16] - 2026-12-23
+
+### Build system 🛠️
+
+- Update sliplib to v0.43.0 (main) (#89)
+
+### Fixed 🐛
+
+- Name the conflist's path once in its write error (#91)
+
+### Tests ✅
+
+- Keep the mesh mtu once the grace period ends (#90)
+
 ## [0.1.15] - 2026-12-22
 
 ### Build system 🛠️

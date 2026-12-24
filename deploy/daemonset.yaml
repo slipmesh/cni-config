@@ -79,12 +79,6 @@ spec:
           volumeMounts:
             - name: cni-net-d
               mountPath: /etc/cni/net.d
-          resources:
-            requests:
-              cpu: 10m
-              memory: 16Mi
-            limits:
-              memory: 32Mi
       volumes:
         - name: cni-net-d
           hostPath:

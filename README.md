@@ -37,7 +37,8 @@ cluster:
 
 Talos applies it only at bootstrap and never removes it. On an existing cluster,
 `kubectl apply -f <same URL>` does the same, or a GitOps tool can own the manifest. Each release's
-`daemonset.yaml` pins the image to that release's tag.
+`daemonset.yaml` pins the image to that release's tag. It sets no resource requests or limits: add
+your own.
 
 ## Release
 

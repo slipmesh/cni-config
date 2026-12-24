@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-24
+
+### Breaking changes 💥
+
+- Leave resource requests and limits to each deployment (#95)
+
+### Build system 🛠️
+
+- Update sliplib to v0.45.0 (main) (#94)
+
+### Tests ✅
+
+- Pin hairpin mode, the ipam type and the absence of routes (#93)
+
 ## [0.1.16] - 2026-12-23
 
 ### Build system 🛠️
